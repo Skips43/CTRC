@@ -1,0 +1,66 @@
+{
+    "78": {
+        "name": "Laboratory",
+        "value": 3
+    },
+    "87": {
+        "name": "Hall of legends",
+        "value": 3
+    },
+    "105": {
+        "name": "Brig",
+        "value": 3
+    },
+    "119": {
+        "name": "Agri-zone",
+        "value": 3
+    },
+    "120": {
+        "name": "Serenity",
+        "value": 4
+    },
+    "142": {
+        "name": "Habitat",
+        "value": 3
+    },
+    "144": {
+        "name": "Lunaro",
+        "value": 3
+    },
+    "162": {
+        "name": "Angel roost",
+        "value": 4
+    },
+    "164": {
+        "name": "Amphitheatre",
+        "value": 3
+    },
+    "226": {
+        "name": "Albrecht park",
+        "value": 4
+    },
+    "274": {
+        "name": "Cargo bay",
+        "value": 3
+    },
+    "402": {
+        "name": "Hangar",
+        "value": 5
+    },
+    "493": {
+        "name": "Schoolyard",
+        "value": 4
+    },
+    "33": {
+        "name": "Unknown_33",
+        "value": null
+    },
+    "42": {
+        "name": "Unknown_42",
+        "value": null
+    },
+    "16": {
+        "name": "Unknown_16",
+        "value": null
+    }
+}

@@ -1,0 +1,36 @@
+name: build-windows-exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Keep the exe as a download of this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: cascade-tile-scanner
+          path: target/release/cascade-tile-scanner.exe
+
+      # Pushing a tag like v0.1.0 also publishes the exe on the repo's Releases page.
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" target/release/cascade-tile-scanner.exe \
+            --title "Cascade Tile Scanner ${{ github.ref_name }}" \
+            --notes "Windows build. Run it with Warframe in Windowed or Borderless mode. Unofficial community tool, not affiliated with Digital Extremes. Use at your own risk."

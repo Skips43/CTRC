@@ -1,0 +1,27 @@
+[package]
+name = "cascade-tile-scanner"
+version = "0.1.0"
+edition = "2021"
+description = "Reads Warframe's EE.log and overlays the exo value of the three cascade tiles"
+
+[lib]
+name = "cascade_tile_scanner"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cascade-tile-scanner"
+path = "src/main.rs"
+
+[features]
+# Lets `cargo check --features typecheck-win` type-check the Win32 overlay on a
+# non-Windows machine. Never build or run with it; it is only for `cargo check`.
+typecheck-win = []
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
